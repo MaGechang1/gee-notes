@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的 GEE 函数笔记</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172e2b; background: #f2f6f3; }
+  body { margin: auto; max-width: 780px; padding: 36px 20px 64px; }
+  h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 6vw, 2.8rem); }
+  p { line-height: 1.65; }
+  label { display: block; font-weight: 650; margin-bottom: 8px; }
+  input { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; border: 1px solid #829f94; border-radius: 8px; }
+  article { background: #fff; border: 1px solid #c8d9d0; border-radius: 12px; padding: 16px 20px; margin: 14px 0; }
+  article:target { border: 2px solid #16705a; }
+  h2 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+  a { color: #145c4d; }
+  .status, #result { color: #465e56; }
+  pre { background: #eaf2ed; padding: 10px; border-radius: 6px; overflow: auto; }
+</style>
+<body>
+<main>
+  <h1>我的 GEE 函数笔记</h1>
+  <p>用函数名、中文用途或项目关键词查找笔记。点击笔记标题可定位到该条。</p>
+  <label for="query">搜索笔记</label>
+  <input id="query" type="search" placeholder="例如 filterDate、时间筛选、NDVI">
+  <p id="result" role="status"></p>
+  <noscript><p>可用浏览器的页面查找功能检索以下笔记。</p></noscript>
+  <section id="notes" aria-label="函数笔记">
+    <!-- 添加笔记：复制下方一个完整 article。把 id 改成唯一的英文名，标题链接的 href 也改成 # 加同一个 id。 -->
+    <article id="imagecollection-filterdate">
+      <h2><a href="#imagecollection-filterdate">ee.ImageCollection.filterDate</a></h2>
+      <p class="status">状态：待复习 · 示例笔记</p>
+      <p><strong>我的理解</strong>　按拍摄时间从影像集合里选出需要的影像。包含起始日期，不包含结束日期。</p>
+      <p><strong>用在哪里</strong>　时间筛选。提取整个 2023 年的 Sentinel-2 影像时，结束日期填到下一年的 1 月 1 日。</p>
+      <pre><code>s2.filterDate('2023-01-01', '2024-01-01')</code></pre>
+    </article>
+    <article id="image-normalizeddifference">
+      <h2><a href="#image-normalizeddifference">ee.Image.normalizedDifference</a></h2>
+      <p class="status">状态：待复习 · 示例笔记</p>
+      <p><strong>我的理解</strong>　对两个波段做「差除以和」。交换波段顺序会翻转结果的正负号。</p>
+      <p><strong>用在哪里</strong>　算 Sentinel-2 的 NDVI，用近红外 B8 减红光 B4。</p>
+      <pre><code>image.normalizedDifference(['B8', 'B4']).rename('NDVI')</code></pre>
+    </article>
+  </section>
+</main>
+<script>
+  const query = document.getElementById('query');
+  const result = document.getElementById('result');
+  const notes = Array.from(document.querySelectorAll('#notes article'));
+
+  function filterNotes() {
+    const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let visible = 0;
+    for (const note of notes) {
+      const text = note.textContent.toLowerCase();
+      note.hidden = !terms.every(term => text.includes(term));
+      if (!note.hidden) visible += 1;
+    }
+    result.textContent = visible
+      ? `显示 ${visible} / ${notes.length} 条笔记`
+      : '没有找到匹配的笔记。可以试试函数名的一部分。';
+  }
+
+  query.addEventListener('input', filterNotes);
+  filterNotes();
+</script>
+</body>
+</html>
