@@ -1,2 +1,0 @@
-ImageCollectionB.merge(ImageCollectionA)
-  把A中的Image添加到ImageCollectionB里
