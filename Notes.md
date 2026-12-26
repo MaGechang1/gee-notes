@@ -2,10 +2,25 @@
 
 ### ee.ImageCollection
 
-> CollectionA.merge(Collection_B)
+CollectionA.merge(Collection_B)
 
-把B中的Image添加到A里
+> 把B中的Image添加到A里
 
+cloud score
+
+> 都是Image对象的一个波段
+>
+> **cs波段**是当前像元的光谱观测与理论清晰地表参考观测之间的光谱距离。越相似，评分越高。
+>
+> **cs_csf波段**是这个位置今天的观测质量和这个位置长期以来的观测质量相比的水平。
+
+NEE = RECO - GPP
+
+> GPP 总初级生产力
+> 
+> NEE 生态系统净交换量
+> 
+> RECO 生态系统呼吸
 
 
 <h1 align="center"> 一些符号提示 </h1>
