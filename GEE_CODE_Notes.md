@@ -14,14 +14,6 @@ cloud score
 >
 > **cs_csf波段**是这个位置今天的观测质量和这个位置长期以来的观测质量相比的水平。
 
-NEE = RECO - GPP
-
-> GPP 总初级生产力
-> 
-> NEE 生态系统净交换量
-> 
-> RECO 生态系统呼吸
-
 
 <h1 align="center"> 一些符号提示 </h1>
 
